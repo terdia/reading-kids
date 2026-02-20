@@ -1,0 +1,273 @@
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.app {
+  max-width: 800px;
+  width: 100%;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  color: white;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  font-size: 3rem;
+  margin: 0;
+  text-shadow: 3px 3px 0px rgba(0,0,0,0.2);
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+nav button {
+  padding: 15px 25px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  background: white;
+  color: #667eea;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+
+nav button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+nav button.active {
+  background: #ffd700;
+  color: #333;
+}
+
+.game-container {
+  background: white;
+  border-radius: 30px;
+  padding: 40px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+/* Flashcards */
+.flashcard {
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.flashcard:hover {
+  transform: scale(1.02);
+}
+
+.word-display {
+  font-size: 5rem;
+  margin: 20px 0;
+  color: #333;
+}
+
+.emoji-display {
+  font-size: 8rem;
+  margin: 20px 0;
+}
+
+.read-btn {
+  padding: 15px 40px;
+  font-size: 1.5rem;
+  border: none;
+  border-radius: 50px;
+  background: #4CAF50;
+  color: white;
+  cursor: pointer;
+  margin: 20px 10px;
+  box-shadow: 0 4px 15px rgba(76,175,80,0.4);
+  transition: transform 0.2s;
+  font-family: inherit;
+}
+
+.read-btn:hover {
+  transform: scale(1.05);
+}
+
+.next-btn {
+  background: #2196F3;
+  box-shadow: 0 4px 15px rgba(33,150,243,0.4);
+}
+
+.controls {
+  margin-top: 30px;
+}
+
+.progress {
+  margin-top: 20px;
+  color: #666;
+  font-size: 1.2rem;
+}
+
+/* Letter Game */
+.letter-game {
+  padding: 20px;
+}
+
+.question {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.letter-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.letter-btn {
+  padding: 25px;
+  font-size: 2.5rem;
+  border: 3px solid #ddd;
+  border-radius: 15px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.letter-btn:hover {
+  background: #f0f0f0;
+  transform: scale(1.05);
+}
+
+.letter-btn.correct {
+  background: #4CAF50;
+  border-color: #4CAF50;
+  color: white;
+}
+
+.letter-btn.wrong {
+  background: #f44336;
+  border-color: #f44336;
+  color: white;
+}
+
+.score {
+  font-size: 1.5rem;
+  color: #333;
+  margin-top: 20px;
+}
+
+/* Sentence Reader */
+.sentence-display {
+  font-size: 2.5rem;
+  line-height: 1.6;
+  color: #333;
+  margin: 30px 0;
+  padding: 30px;
+  background: #f8f9fa;
+  border-radius: 20px;
+}
+
+.sentence-display span {
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+
+.sentence-display span:hover {
+  background: #ffd700;
+}
+
+/* Home */
+.home {
+  text-align: center;
+  padding: 40px;
+}
+
+.home h2 {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.home p {
+  font-size: 1.3rem;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.start-btn {
+  padding: 20px 50px;
+  font-size: 1.8rem;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+  font-family: inherit;
+}
+
+.start-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Animations */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.bounce {
+  animation: bounce 1s infinite;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 2rem;
+  }
+  
+  .word-display {
+    font-size: 3rem;
+  }
+  
+  .emoji-display {
+    font-size: 5rem;
+  }
+  
+  .letter-options {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .letter-btn {
+    padding: 15px;
+    font-size: 1.8rem;
+  }
+  
+  .sentence-display {
+    font-size: 1.5rem;
+  }
+}
